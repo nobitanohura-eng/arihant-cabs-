@@ -1,7 +1,36 @@
-
 import { Vehicle } from './types';
 
 export const LOGO_URL = "https://res.cloudinary.com/dwf8i4pmn/image/upload/v1766749269/Gemini_Generated_Image_bd075obd075obd07_ilatb0.png";
+
+export const HERO_IMAGE_URL = "/images/hero-luxury-dusk.jpg?v=uhd2";
+
+export const FLEET_IMAGE_MAP: Record<string, string> = {
+  baleno: '/images/maruti-baleno.jpg',
+  dzire: '/images/swift-dzire.jpg',
+  ertiga: '/images/maruti-ertiga.jpg',
+  innova: '/images/toyota-innova-crysta.jpg',
+  scorpio: '/images/mahindra-scorpio-n.jpg',
+  traveller: '/images/force-traveller.jpg',
+};
+
+/**
+ * Resolves the accurate local vehicle photo for Arihant Cabs' 6 fleet models
+ * when Supabase still holds legacy placeholder Unsplash URLs.
+ */
+export function resolveVehicleImage(vehicle: Pick<Vehicle, 'name' | 'image_url'>): string {
+  const lowerName = vehicle.name.toLowerCase();
+  const isLegacyUnsplash = !vehicle.image_url || vehicle.image_url.includes('images.unsplash.com');
+
+  if (isLegacyUnsplash) {
+    for (const [key, localPath] of Object.entries(FLEET_IMAGE_MAP)) {
+      if (lowerName.includes(key)) {
+        return localPath;
+      }
+    }
+  }
+
+  return vehicle.image_url || FLEET_IMAGE_MAP.innova;
+}
 
 export const INITIAL_VEHICLES: Vehicle[] = [
   {
@@ -10,7 +39,7 @@ export const INITIAL_VEHICLES: Vehicle[] = [
     seats: 5,
     ac: true,
     price_per_km: 11,
-    image_url: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=1200&auto=format&fit=crop',
+    image_url: '/images/maruti-baleno.jpg',
     status: 'available',
     description: 'Premium hatchback for urban luxury. Perfect for small families and smooth city cruises in Giridih.'
   },
@@ -20,7 +49,7 @@ export const INITIAL_VEHICLES: Vehicle[] = [
     seats: 5,
     ac: true,
     price_per_km: 12,
-    image_url: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=1200&auto=format&fit=crop',
+    image_url: '/images/swift-dzire.jpg',
     status: 'available',
     description: 'The standard for reliable inter-city travel. Comfortable seating with massive boot space for luggage.'
   },
@@ -30,7 +59,7 @@ export const INITIAL_VEHICLES: Vehicle[] = [
     seats: 7,
     ac: true,
     price_per_km: 16,
-    image_url: 'https://images.unsplash.com/photo-1621993202323-f438eec639ff?q=80&w=1200&auto=format&fit=crop',
+    image_url: '/images/maruti-ertiga.jpg',
     status: 'available',
     description: 'The ultimate family MPV. Spacious 7-seater with dual AC, ideal for group trips to Ranchi or Dhanbad.'
   },
@@ -40,7 +69,7 @@ export const INITIAL_VEHICLES: Vehicle[] = [
     seats: 7,
     ac: true,
     price_per_km: 22,
-    image_url: 'https://images.unsplash.com/photo-1606611013016-969c19ba27bb?q=80&w=1200&auto=format&fit=crop',
+    image_url: '/images/toyota-innova-crysta.jpg',
     status: 'available',
     description: 'Gold standard of luxury travel. Captain seats and unmatched highway stability for elite travelers.'
   },
@@ -50,7 +79,7 @@ export const INITIAL_VEHICLES: Vehicle[] = [
     seats: 7,
     ac: true,
     price_per_km: 19,
-    image_url: 'https://images.unsplash.com/photo-1695642610255-7037748ca052?q=80&w=1200&auto=format&fit=crop',
+    image_url: '/images/mahindra-scorpio-n.jpg',
     status: 'available',
     description: 'Rugged luxury for Jharkhand roads. Ideal for temple yatras and long highway runs across the state.'
   },
@@ -60,7 +89,7 @@ export const INITIAL_VEHICLES: Vehicle[] = [
     seats: 17,
     ac: true,
     price_per_km: 28,
-    image_url: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1200&auto=format&fit=crop',
+    image_url: '/images/force-traveller.jpg',
     status: 'available',
     description: 'Spacious coach for weddings and pilgrimages. High roof and premium seating for large families.'
   }

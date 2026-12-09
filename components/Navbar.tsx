@@ -1,7 +1,6 @@
-
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Instagram, Phone, MapPin, Search } from 'lucide-react';
+import { Menu, X, Phone, Search } from 'lucide-react';
 import { CONTACT_INFO, LOGO_URL } from '../constants';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -9,12 +8,19 @@ const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const location = useLocation();
+  const isHome = location.pathname === '/';
+  const darkModeNav = isHome && !scrolled;
 
   React.useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 48);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  React.useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
 
   const links = [
     { name: 'Home', path: '/' },
@@ -23,91 +29,169 @@ const Navbar: React.FC = () => {
     { name: 'Reviews', path: '/reviews' },
   ];
 
+  const handleNavClick = (targetPath: string) => {
+    setIsOpen(false);
+    if (location.pathname === targetPath) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-[100] px-4 pt-4 md:pt-6 transition-all duration-300`}>
-      <div className="max-w-7xl mx-auto">
-        <motion.div 
-          className={`glass rounded-[2rem] border transition-all duration-500 px-5 py-3 flex items-center justify-between ${
-            scrolled 
-              ? 'shadow-2xl border-white/40 bg-white/90' 
-              : 'shadow-lg border-white/20 bg-white/60'
+    <header className="fixed top-0 left-0 right-0 z-[100] px-3 sm:px-6 pt-3 sm:pt-4 transition-all duration-300">
+      <nav aria-label="Primary navigation" className="max-w-7xl mx-auto">
+        <div
+          className={`rounded-2xl border transition-all duration-300 px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-6 ${
+            darkModeNav
+              ? 'bg-[#050811]/60 backdrop-blur-xl border-white/12 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.65)]'
+              : 'bg-white/92 backdrop-blur-xl border-slate-200/90 shadow-lg shadow-slate-950/5'
           }`}
         >
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-xl border border-white bg-white shrink-0">
-              <img src={LOGO_URL} alt="Arihant Logo" className="w-full h-full object-cover" />
-            </div>
-            <div className="flex flex-col -space-y-1 hidden sm:flex">
-              <span className="text-xl font-black tracking-tighter text-slate-900 group-hover:text-amber-600">
-                ARIHANT<span className="text-amber-500">CABS</span>
-              </span>
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Giridih, Jharkhand</span>
-            </div>
-          </Link>
-          
-          <div className="hidden md:flex items-center gap-2">
-            {links.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`relative px-5 py-2 rounded-xl text-xs font-black transition-all ${
-                  location.pathname === link.path ? 'text-white' : 'text-slate-700 hover:text-amber-600'
-                }`}
-              >
-                {location.pathname === link.path && (
-                  <motion.div layoutId="nav-bg" className="absolute inset-0 bg-amber-500 shadow-lg shadow-amber-500/30 rounded-xl" />
-                )}
-                <span className="relative z-10 uppercase tracking-widest">{link.name}</span>
-              </Link>
-            ))}
-            <div className="h-4 w-px bg-slate-200 mx-2"></div>
-            <motion.a 
-              whileHover={{ scale: 1.05 }}
-              href={`tel:${CONTACT_INFO.phone}`}
-              className="px-5 py-2 bg-slate-900 text-white rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-amber-600"
+          {/* Zone 1: Brand Wordmark */}
+          <Link
+            to="/"
+            onClick={() => handleNavClick('/')}
+            aria-label="Arihant Cabs Giridih Home"
+            className="flex items-center gap-3 group shrink-0 cursor-pointer"
+          >
+            <div
+              className={`w-9 h-9 rounded-xl overflow-hidden border bg-white shrink-0 transition-colors ${
+                darkModeNav ? 'border-amber-400/40' : 'border-slate-200/90'
+              }`}
             >
-              Support
-            </motion.a>
+              <img
+                src={LOGO_URL}
+                alt="Arihant Cabs Giridih taxi service and car rental logo"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <span
+              className={`font-display text-lg sm:text-xl font-extrabold tracking-tight transition-colors whitespace-nowrap shrink-0 ${
+                darkModeNav
+                  ? 'text-white group-hover:text-amber-300'
+                  : 'text-slate-900 group-hover:text-amber-600'
+              }`}
+            >
+              Arihant <span className={darkModeNav ? 'text-amber-400' : 'text-amber-600'}>Cabs</span>
+            </span>
+          </Link>
+
+          {/* Zone 2: Primary Nav Links */}
+          <div className="hidden md:flex items-center gap-8">
+            {links.map((link) => {
+              const isActive = location.pathname === link.path;
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => handleNavClick(link.path)}
+                  className={`relative py-1.5 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    darkModeNav
+                      ? isActive
+                        ? 'text-white'
+                        : 'text-slate-300 hover:text-white'
+                      : isActive
+                        ? 'text-slate-950'
+                        : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  {link.name}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-gradient-to-r from-amber-300 via-amber-500 to-amber-600 rounded-full"
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </div>
 
-          <div className="md:hidden flex items-center gap-2">
-            <Link to="/track" className="p-2.5 bg-slate-900 text-white rounded-xl">
-              <Search size={18} />
+          {/* Zone 3: Primary Action */}
+          <div className="hidden md:flex items-center shrink-0">
+            <a
+              href={`tel:${CONTACT_INFO.phone}`}
+              aria-label={`Call Arihant Cabs Giridih at ${CONTACT_INFO.phone}`}
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold tracking-wide transition-all whitespace-nowrap shrink-0 ${
+                darkModeNav
+                  ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-500/25'
+                  : 'bg-[#0B1120] text-white hover:bg-amber-500 hover:text-slate-950'
+              }`}
+            >
+              <Phone size={14} className={darkModeNav ? 'text-slate-950' : 'text-amber-400'} />
+              <span>Call Now</span>
+            </a>
+          </div>
+
+          {/* Mobile Controls */}
+          <div className="md:hidden flex items-center gap-2 shrink-0">
+            <Link
+              to="/track"
+              onClick={() => handleNavClick('/track')}
+              aria-label="Track your cab booking"
+              className={`w-10 h-10 flex items-center justify-center rounded-xl transition-colors ${
+                darkModeNav
+                  ? 'bg-white/10 text-white border border-white/15'
+                  : 'bg-slate-100 text-slate-900 hover:bg-slate-200'
+              }`}
+            >
+              <Search size={17} />
             </Link>
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2.5 rounded-xl text-slate-900 bg-white shadow-sm border border-slate-100"
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
+              className={`w-10 h-10 flex items-center justify-center rounded-xl border transition-colors ${
+                darkModeNav
+                  ? 'bg-amber-500 text-slate-950 border-amber-400'
+                  : 'bg-slate-900/5 text-slate-900 border-slate-200/80'
+              }`}
             >
               {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </nav>
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
-            className="absolute top-24 left-4 right-4 md:hidden"
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute top-[4.5rem] left-3 right-3 sm:left-6 sm:right-6 md:hidden"
           >
-            <div className="glass rounded-[2rem] shadow-2xl p-4 flex flex-col gap-1 border border-white">
-              {links.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className={`px-6 py-4 rounded-2xl font-black text-sm uppercase tracking-widest ${
-                    location.pathname === link.path ? 'bg-amber-500 text-white shadow-xl' : 'text-slate-700'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </div>
+            <nav
+              aria-label="Mobile navigation"
+              className="bg-[#080D1A]/95 backdrop-blur-2xl rounded-2xl shadow-2xl p-3 flex flex-col gap-1 border border-white/15"
+            >
+              {links.map((link) => {
+                const isActive = location.pathname === link.path;
+                return (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => handleNavClick(link.path)}
+                    className={`px-4 py-3.5 rounded-xl font-bold text-sm transition-colors ${
+                      isActive
+                        ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950'
+                        : 'text-slate-200 hover:bg-white/10'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
 };
 

@@ -5,8 +5,16 @@ import { Booking } from '../types';
 import { Search, Loader2, MapPin, Calendar, Clock, Car, ShieldCheck, Phone, CheckCircle2, Circle, AlertCircle, XCircle, History, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CONTACT_INFO } from '../constants';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const TrackBooking: React.FC = () => {
+  usePageMeta({
+    title: 'Track Your Ride | Arihant Cabs Giridih',
+    description: 'Track your Arihant Cabs Giridih taxi booking status in real time using your unique booking ID.',
+    robots: 'noindex, nofollow',
+    canonicalPath: '/track',
+  });
+
   const [bookingId, setBookingId] = React.useState('');
   const [booking, setBooking] = React.useState<Booking | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -111,7 +119,7 @@ const TrackBooking: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen pt-32 pb-20 px-4 bg-[#fafafa]">
+    <section aria-label="Track Your Ride" className="min-h-screen pt-32 pb-20 px-4 bg-[#fafafa]">
       <div className="max-w-3xl mx-auto space-y-12">
         <div className="text-center space-y-4">
           <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter uppercase">Track Your <span className="text-amber-500">Ride.</span></h1>
@@ -162,6 +170,7 @@ const TrackBooking: React.FC = () => {
                   onClick={clearHistory}
                   className="p-2 text-slate-300 hover:text-red-500 transition-colors"
                   title="Clear history"
+                  aria-label="Clear recent booking search history"
                 >
                   <Trash2 size={14} />
                 </button>
@@ -183,7 +192,7 @@ const TrackBooking: React.FC = () => {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-slate-100">
                   <div className="space-y-1">
                     <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tracking Identity</span>
-                    <h3 className="text-3xl font-black text-slate-900">{booking.id}</h3>
+                    <h2 className="text-3xl font-black text-slate-900">{booking.id}</h2>
                   </div>
                   <div className={`px-6 py-3 rounded-2xl font-black uppercase text-xs tracking-widest ${getStatusColor(booking.status)}`}>
                     {booking.status}
@@ -253,7 +262,7 @@ const TrackBooking: React.FC = () => {
                 )}
 
                 <div className="pt-10 flex flex-col md:flex-row gap-4">
-                   <a href={`tel:${CONTACT_INFO.phone}`} className="flex-1 py-5 bg-slate-900 text-white rounded-2xl font-black text-sm uppercase tracking-widest flex items-center justify-center gap-3">
+                   <a href={`tel:${CONTACT_INFO.phone}`} aria-label={`Call Arihant Cabs Giridih dispatch at ${CONTACT_INFO.phone}`} className="flex-1 py-5 bg-slate-900 text-white rounded-2xl font-black text-sm uppercase tracking-widest flex items-center justify-center gap-3">
                      <Phone size={18} /> CONTACT DISPATCH
                    </a>
                    {(booking.status === 'pending' || booking.status === 'confirmed') ? (
@@ -271,7 +280,7 @@ const TrackBooking: React.FC = () => {
           )}
         </AnimatePresence>
       </div>
-    </div>
+    </section>
   );
 };
 

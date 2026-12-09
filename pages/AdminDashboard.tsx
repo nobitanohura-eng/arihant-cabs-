@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { storageService } from '../services/storageService';
+import { resolveVehicleImage } from '../constants';
 import { Vehicle, Booking, Review, BookingStatus } from '../types';
 import { 
   Car, 
@@ -17,8 +18,16 @@ import {
   CheckCircle2,
   Lock
 } from 'lucide-react';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const AdminDashboard: React.FC = () => {
+  usePageMeta({
+    title: 'Admin Dashboard | Arihant Cabs Giridih',
+    description: 'Arihant Cabs Giridih fleet and booking management portal.',
+    robots: 'noindex, nofollow',
+    canonicalPath: '/admin',
+  });
+
   const [tab, setTab] = React.useState<'bookings' | 'vehicles' | 'reviews'>('bookings');
   const [vehicles, setVehicles] = React.useState<Vehicle[]>([]);
   const [bookings, setBookings] = React.useState<Booking[]>([]);
@@ -104,7 +113,7 @@ const AdminDashboard: React.FC = () => {
             <div className="w-20 h-20 bg-amber-500 rounded-3xl flex items-center justify-center mx-auto text-white shadow-2xl shadow-amber-500/20">
               <Lock size={40} />
             </div>
-            <h2 className="text-3xl font-black text-white uppercase tracking-tighter">Arihant Admin</h2>
+            <h1 className="text-3xl font-black text-white uppercase tracking-tighter">Arihant Admin</h1>
             <p className="text-slate-400 text-xs font-bold uppercase tracking-widest">Database Secure Access</p>
           </div>
           <form onSubmit={handleLogin} className="space-y-4">
@@ -155,7 +164,7 @@ const AdminDashboard: React.FC = () => {
               <h1 className="text-3xl font-black text-slate-900 capitalize tracking-tighter">{tab}</h1>
               <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1">Live Database Feed</p>
             </div>
-            <button onClick={refreshData} disabled={loading} className="p-4 bg-slate-900 text-white rounded-2xl hover:bg-amber-500 transition-all shadow-lg">
+            <button onClick={refreshData} disabled={loading} aria-label="Refresh dashboard data" className="p-4 bg-slate-900 text-white rounded-2xl hover:bg-amber-500 transition-all shadow-lg">
               {loading ? <Loader2 size={24} className="animate-spin" /> : <RefreshCcw size={24} />}
             </button>
           </div>
@@ -188,7 +197,7 @@ const AdminDashboard: React.FC = () => {
                       }`}>{b.status}</span>
                     </div>
                     <div>
-                      <h3 className="text-3xl font-black text-slate-900">{b.customer_name}</h3>
+                      <h2 className="text-3xl font-black text-slate-900">{b.customer_name}</h2>
                       <p className="text-amber-600 font-black text-lg">{b.customer_phone}</p>
                     </div>
                     <div className="space-y-1">
@@ -231,9 +240,9 @@ const AdminDashboard: React.FC = () => {
                 {vehicles.map(v => (
                   <div key={v.id} className="bg-white p-8 rounded-[40px] border border-slate-100 flex flex-col gap-8 shadow-sm">
                     <div className="flex gap-6">
-                      <img src={v.image_url} className="w-28 h-28 rounded-3xl object-cover shadow-xl" alt={v.name} />
+                      <img src={resolveVehicleImage(v)} loading="lazy" className="w-28 h-28 rounded-3xl object-cover shadow-xl" alt={`${v.name} fleet vehicle at Arihant Cabs Giridih`} />
                       <div className="flex-1 space-y-2">
-                        <h3 className="font-black text-2xl text-slate-900">{v.name}</h3>
+                        <h2 className="font-black text-2xl text-slate-900">{v.name}</h2>
                         <div className={`text-[10px] font-black uppercase px-3 py-1.5 rounded-lg inline-block border ${
                           v.status === 'available' ? 'bg-green-50 text-green-600 border-green-100' : 'bg-amber-50 text-amber-600 border-amber-100'
                         }`}>

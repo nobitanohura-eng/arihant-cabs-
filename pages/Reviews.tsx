@@ -3,8 +3,16 @@ import React from 'react';
 import { storageService } from '../services/storageService';
 import { Review } from '../types';
 import { Star, MessageSquare, Send, CheckCircle, Loader2 } from 'lucide-react';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const Reviews: React.FC = () => {
+  usePageMeta({
+    title: 'Customer Reviews | Arihant Cabs Giridih',
+    description: "See what customers say about Arihant Cabs — Giridih's trusted taxi and car rental service, rated 4.9 stars by 141+ customers.",
+    robots: 'index, follow',
+    canonicalPath: '/reviews',
+  });
+
   const [reviews, setReviews] = React.useState<Review[]>([]);
   const [submitted, setSubmitted] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
@@ -41,7 +49,7 @@ const Reviews: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-32 grid grid-cols-1 lg:grid-cols-2 gap-16">
+    <section aria-label="Customer Reviews" className="max-w-6xl mx-auto px-4 py-32 grid grid-cols-1 lg:grid-cols-2 gap-16">
       <div className="space-y-8">
         <div className="space-y-4">
           <h1 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter uppercase">Customer <span className="text-amber-500">Voices.</span></h1>
@@ -100,6 +108,7 @@ const Reviews: React.FC = () => {
                   <button 
                     key={star}
                     type="button"
+                    aria-label={`Rate ${star} out of 5 stars`}
                     onClick={() => setForm({...form, rating: star})}
                     className={`p-3 rounded-xl transition-all ${form.rating >= star ? 'text-amber-500 bg-amber-50 shadow-md' : 'text-slate-300 bg-slate-50'}`}
                   >
@@ -138,7 +147,7 @@ const Reviews: React.FC = () => {
           </form>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

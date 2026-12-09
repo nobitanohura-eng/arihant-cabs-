@@ -8,8 +8,16 @@ import { tipService } from '../services/tipService';
 import { Vehicle } from '../types';
 import VehicleCard from '../components/VehicleCard';
 import { MapPin, Calendar, Clock, Sparkles, User, Key, ArrowRight, Loader2, CheckCircle2, ChevronLeft, Navigation, Users, Info } from 'lucide-react';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const Booking: React.FC = () => {
+  usePageMeta({
+    title: 'Book a Cab in Giridih | Arihant Cabs',
+    description: 'Book a taxi online in Giridih with Arihant Cabs — city rides, outstation trips, airport pickup and wedding cars. Instant confirmation. Call 7979852978.',
+    robots: 'index, follow',
+    canonicalPath: '/book',
+  });
+
   const navigate = useNavigate();
   const [step, setStep] = React.useState(1);
   const [loading, setLoading] = React.useState(false);
@@ -82,11 +90,20 @@ const Booking: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen pt-24 md:pt-32 pb-20 px-4 md:px-6 bg-[#fafafa]">
-      <div className="max-w-4xl mx-auto space-y-10">
-        <div className="bg-white p-5 md:p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center justify-between">
+    <section aria-label="Book a Cab in Giridih" className="min-h-screen pt-24 md:pt-32 pb-24 px-4 md:px-6 bg-[#F8FAFC]">
+      <div className="max-w-4xl mx-auto space-y-8">
+        <div className="text-center space-y-2">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Book a Cab in <span className="text-amber-600">Giridih</span>
+          </h1>
+          <p className="text-slate-600 text-sm sm:text-base font-medium">
+            Instant online confirmation · City rides, outstation trips, airport transfers &amp; wedding cars
+          </p>
+        </div>
+        <div className="bg-white p-5 md:p-6 rounded-3xl shadow-sm border border-slate-200/80 flex items-center justify-between">
           <button 
             onClick={() => step > 1 ? setStep(step - 1) : navigate('/')} 
+            aria-label={step > 1 ? 'Go back to previous booking step' : 'Return to home page'}
             className="p-3 bg-slate-50 text-slate-600 rounded-2xl hover:bg-slate-100 transition-all flex items-center gap-2"
           >
             <ChevronLeft size={20} />
@@ -221,7 +238,7 @@ const Booking: React.FC = () => {
                     <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm">
                       <Sparkles className="text-amber-500" size={24} />
                     </div>
-                    <h3 className="font-black text-amber-900 tracking-tight">Travel Intelligence</h3>
+                    <h2 className="font-black text-amber-900 tracking-tight">Travel Intelligence</h2>
                   </div>
                   <div className="space-y-2">
                     {tip.split('\n• ').map((line, idx) => (
@@ -233,7 +250,7 @@ const Booking: React.FC = () => {
                 </div>
 
                 <div className="space-y-4">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-slate-400 pl-2">Assets matching {formData.passengerCount} passengers</h3>
+                  <h2 className="text-xs font-black uppercase tracking-widest text-slate-400 pl-2">Assets matching {formData.passengerCount} passengers</h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                     {loading ? (
                       <div className="col-span-full py-20 flex justify-center">
@@ -319,7 +336,7 @@ const Booking: React.FC = () => {
           </AnimatePresence>
         </motion.div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -4,8 +4,16 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { CheckCircle, Phone, CreditCard, Home, MessageSquare, MessageCircle, ArrowRight, Sparkles, Search } from 'lucide-react';
 import { CONTACT_INFO, LOGO_URL } from '../constants';
 import { motion } from 'framer-motion';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const Success: React.FC = () => {
+  usePageMeta({
+    title: 'Booking Confirmed | Arihant Cabs Giridih',
+    description: 'Your Arihant Cabs Giridih booking request has been received. Confirm via WhatsApp or track your ride status.',
+    robots: 'noindex, nofollow',
+    canonicalPath: '/success',
+  });
+
   const [searchParams] = useSearchParams();
   const bookingId = searchParams.get('id');
 
@@ -19,7 +27,7 @@ const Success: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#fcfcfc] flex items-center justify-center px-4 py-32 relative overflow-hidden">
+    <section aria-label="Booking Confirmation" className="min-h-screen bg-[#fcfcfc] flex items-center justify-center px-4 py-32 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none -z-10">
         <motion.div 
           animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
@@ -52,7 +60,7 @@ const Success: React.FC = () => {
           </div>
 
           <div className="bg-slate-900 rounded-[48px] p-10 space-y-8 shadow-2xl text-left">
-            <h3 className="text-amber-500 font-black uppercase text-xs tracking-widest text-center">Next Steps</h3>
+            <h2 className="text-amber-500 font-black uppercase text-xs tracking-widest text-center">Next Steps</h2>
             <div className="space-y-6">
                <div className="flex gap-4">
                   <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center text-white shrink-0">1</div>
@@ -68,6 +76,7 @@ const Success: React.FC = () => {
               <motion.button 
                 whileHover={{ scale: 1.05 }}
                 onClick={handleWhatsApp} 
+                aria-label="Confirm your Arihant Cabs Giridih booking on WhatsApp"
                 className="flex items-center justify-center gap-3 px-8 py-5 bg-white/10 text-white font-black rounded-3xl hover:bg-white/20 transition-all border border-white/10"
               >
                 <MessageCircle className="text-green-400" /> WHATSAPP CONFIRM
@@ -75,6 +84,7 @@ const Success: React.FC = () => {
               <motion.button 
                 whileHover={{ scale: 1.05 }}
                 onClick={handleUPI} 
+                aria-label="Pay booking advance via UPI"
                 className="w-full flex items-center justify-center gap-3 px-8 py-5 bg-white text-slate-900 font-black rounded-3xl hover:bg-slate-100 transition-all shadow-xl"
               >
                 <CreditCard className="text-amber-500" /> PAY ADVANCE
@@ -98,7 +108,7 @@ const Success: React.FC = () => {
           box-shadow: 0 45px 100px -20px rgba(245, 158, 11, 0.25);
         }
       `}</style>
-    </div>
+    </section>
   );
 };
 

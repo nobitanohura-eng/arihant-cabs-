@@ -2,7 +2,7 @@ import { Vehicle } from './types';
 
 export const LOGO_URL = "https://res.cloudinary.com/dwf8i4pmn/image/upload/v1766749269/Gemini_Generated_Image_bd075obd075obd07_ilatb0.png";
 
-export const HERO_IMAGE_URL = "/images/hero-luxury-dusk.jpg?v=uhd2";
+export const HERO_IMAGE_URL = "/images/hero-poster.jpg";
 
 export const FLEET_IMAGE_MAP: Record<string, string> = {
   baleno: '/images/maruti-baleno.jpg',

@@ -405,15 +405,19 @@ const Home: React.FC = () => {
           style={{ y: heroBgY }}
           className="absolute inset-0 z-0 overflow-hidden"
         >
-          <img
-            src={HERO_IMAGE_URL}
-            width={2580}
-            height={1440}
-            fetchPriority="high"
-            decoding="sync"
-            className="w-full h-full object-cover object-[64%_38%] sm:object-[58%_center] lg:object-center animate-hero-zoom"
-            alt="Ultra-HD golden sunrise over lush green Parasnath hills, summit temples, and winding mountain highway in Giridih, Jharkhand — Arihant Cabs"
-          />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={HERO_IMAGE_URL}
+            aria-label="Sunrise drone flight over lush green Parasnath hills, summit temples, and a winding mountain highway in Giridih, Jharkhand — Arihant Cabs"
+            className="w-full h-full object-cover object-[64%_38%] sm:object-[58%_center] lg:object-center"
+          >
+            <source src="/videos/hero-mobile.mp4" type="video/mp4" media="(max-width: 640px)" />
+            <source src="/videos/hero-desktop.mp4" type="video/mp4" />
+          </video>
 
           {/* Crystal-clear directional scrim: protects white headline contrast on the left while leaving the right 60% mountain highway & sunrise completely sharp and unobstructed */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#040812]/82 via-[#040812]/32 via-42% to-transparent" />
